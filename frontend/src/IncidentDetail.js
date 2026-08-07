@@ -19,7 +19,7 @@ function IncidentDetail({ incident, role, onBack, onStatusUpdate }) {
   const loadComments = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/incidents/${incident.id}/comments`,
+        `https://ai-powered-enterprise-incident.onrender.com/incidents/${incident.id}/comments`,
         {
           headers: { Authorization: "Bearer " + token }
         }
@@ -38,7 +38,7 @@ function IncidentDetail({ incident, role, onBack, onStatusUpdate }) {
     }
     try {
       const response = await fetch(
-        `http://localhost:5000/incidents/${incident.id}/comments`,
+        `https://ai-powered-enterprise-incident.onrender.com/incidents/${incident.id}/comments`,
         {
           method: "POST",
           headers: {
@@ -64,7 +64,7 @@ function IncidentDetail({ incident, role, onBack, onStatusUpdate }) {
   const updateStatus = async (status) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/incidents/${incident.id}`,
+        `https://ai-powered-enterprise-incident.onrender.com/incidents/${incident.id}`,
         {
           method: "PATCH",
           headers: {
@@ -88,7 +88,7 @@ function IncidentDetail({ incident, role, onBack, onStatusUpdate }) {
 
   const loadUsers = async () => {
     try {
-      const response = await fetch("http://localhost:5000/users", {
+      const response = await fetch("https://ai-powered-enterprise-incident.onrender.com/users", {
         headers: { Authorization: "Bearer " + token }
       });
       const data = await response.json();
@@ -101,7 +101,7 @@ function IncidentDetail({ incident, role, onBack, onStatusUpdate }) {
   const assignIncident = async (userId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/incidents/${incident.id}/assign`,
+        `https://ai-powered-enterprise-incident.onrender.com/incidents/${incident.id}/assign`,
         {
           method: "PATCH",
           headers: {

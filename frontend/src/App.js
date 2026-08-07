@@ -43,7 +43,7 @@ function App() {
       const token = localStorage.getItem("token");
       if (!token) return;
 
-      const response = await fetch("http://localhost:5000/incidents", {
+      const response = await fetch("https://ai-powered-enterprise-incident.onrender.com/incidents", {
         method: "GET",
         headers: { Authorization: "Bearer " + token }
       });
@@ -70,7 +70,7 @@ function App() {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:5000/incidents", {
+      const response = await fetch("https://ai-powered-enterprise-incident.onrender.com/incidents", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -100,7 +100,7 @@ function App() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/incidents/${id}`,
+        `https://ai-powered-enterprise-incident.onrender.com/incidents/${id}`,
         {
           method: "PATCH",
           headers: {
@@ -123,7 +123,7 @@ function App() {
   const accessAdmin = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch("http://localhost:5000/admin", {
+      const response = await fetch("https://ai-powered-enterprise-incident.onrender.com/admin", {
         headers: { Authorization: "Bearer " + token }
       });
       const data = await response.json();
